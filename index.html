@@ -20,6 +20,7 @@
   --red:#c0322a;--red-bg:#fdecea;--red-text:#8c2320;
   --purple:#5a3fb5;--purple-bg:#ede8fd;--purple-text:#3c2a8a;
   --teal:#0f6e56;--teal-bg:#e1f5ee;--teal-text:#085041;
+  --gold:#8a6500;--gold-bg:#fdf3d0;--gold-text:#6b4e00;
   --radius:10px;--radius-lg:14px;
   --shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:0 4px 12px rgba(0,0,0,0.08);
@@ -34,6 +35,7 @@
   --red:#f07070;--red-bg:#2e1212;--red-text:#f08888;
   --purple:#9d88f5;--purple-bg:#1e1840;--purple-text:#c0b0ff;
   --teal:#4fbc9f;--teal-bg:#0a2820;--teal-text:#72d4be;
+  --gold:#d4a830;--gold-bg:#2a2000;--gold-text:#f0c84a;
 }
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
 .app{max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem}
@@ -46,7 +48,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-primary:hover{opacity:0.85}
 .btn i{font-size:15px}
-.vertical-bar{display:flex;gap:0;margin-bottom:1.5rem;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-md);width:fit-content}
+.vertical-bar{display:flex;margin-bottom:1.5rem;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-md);width:fit-content}
 .vbtn{padding:10px 22px;border:none;background:var(--surface);color:var(--text-2);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.15s;display:flex;align-items:center;gap:7px;border-right:1px solid var(--border-md)}
 .vbtn:last-child{border-right:none}
 .vbtn.active{background:var(--text);color:var(--bg)}
@@ -93,6 +95,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .score-bar-fill{height:100%;border-radius:2px}
 .score-num{font-size:18px;font-weight:600;letter-spacing:-0.3px;font-family:'DM Mono',monospace;min-width:44px;text-align:right}
 .tier-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.tier-Ap{background:var(--gold-bg);color:var(--gold-text)}
 .tier-A{background:var(--blue-bg);color:var(--blue-text)}
 .tier-Am{background:var(--green-bg);color:var(--green-text)}
 .tier-Bp{background:var(--amber-bg);color:var(--amber-text)}
@@ -169,7 +172,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 <div class="header">
   <div class="header-left">
     <h1><i class="ti ti-trophy" style="margin-right:6px;font-size:20px;vertical-align:-3px"></i>Ranking Estratégico SFC 2026</h1>
-    <p id="header-sub">Panel de evaluación · Nutriólogos & Profesores de Entrenamiento</p>
+    <p>Panel de evaluación · Nutriólogos & Profesores de Entrenamiento</p>
   </div>
   <div class="header-right">
     <button class="btn" onclick="toggleTheme()" id="theme-btn"><i class="ti ti-moon"></i></button>
@@ -179,8 +182,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 
 <div class="vertical-bar">
   <button class="vbtn active" onclick="setVertical('nutris',this)"><i class="ti ti-salad"></i>Nutriólogos <span class="vcount" id="vcount-nutris">10</span></button>
-  <button class="vbtn" onclick="setVertical('profes',this)"><i class="ti ti-barbell"></i>Profesores <span class="vcount" id="vcount-profes">8</span></button>
-  <button class="vbtn" onclick="setVertical('all',this)"><i class="ti ti-users"></i>Todos <span class="vcount" id="vcount-all">18</span></button>
+  <button class="vbtn" onclick="setVertical('profes',this)"><i class="ti ti-barbell"></i>Profesores <span class="vcount" id="vcount-profes">13</span></button>
+  <button class="vbtn" onclick="setVertical('all',this)"><i class="ti ti-users"></i>Todos <span class="vcount" id="vcount-all">23</span></button>
 </div>
 
 <div class="metrics" id="metrics"></div>
@@ -192,7 +195,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <div class="form-field"><label class="form-label">Unidad / Ciudad *</label><input type="text" id="f-location" placeholder="Ej. Satélite, CDMX"></div>
     <div class="form-field"><label class="form-label">Score (0–10) *</label><input type="number" id="f-score" min="0" max="10" step="0.05" placeholder="8.75"></div>
     <div class="form-field"><label class="form-label">Tier *</label>
-      <select id="f-tier"><option value="">— Seleccionar —</option><option>Tier A</option><option>Tier A-</option><option>Tier B+</option><option>Tier B</option><option>Tier C</option></select>
+      <select id="f-tier"><option value="">— Seleccionar —</option><option>Tier A+</option><option>Tier A</option><option>Tier A-</option><option>Tier B+</option><option>Tier B</option><option>Tier C</option></select>
     </div>
     <div class="form-field"><label class="form-label">Vertical *</label>
       <select id="f-vertical"><option value="">— Seleccionar —</option><option value="nutris">Nutriólogo</option><option value="profes">Profesor</option></select>
@@ -218,6 +221,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   <div class="controls">
     <span style="font-size:12px;color:var(--text-2);font-weight:500">Filtrar:</span>
     <button class="filter-btn active" onclick="setFilter('all',this)">Todos</button>
+    <button class="filter-btn" onclick="setFilter('A+',this)">Tier A+</button>
     <button class="filter-btn" onclick="setFilter('A',this)">Tier A</button>
     <button class="filter-btn" onclick="setFilter('A-',this)">Tier A-</button>
     <button class="filter-btn" onclick="setFilter('B+',this)">Tier B+</button>
@@ -239,7 +243,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     </div>
     <div class="chart-panel">
       <h3>Distribución por Tier</h3>
-      <div class="chart-wrap" style="height:240px"><canvas id="tierChart"></canvas></div>
+      <div class="chart-wrap" style="height:260px"><canvas id="tierChart"></canvas></div>
     </div>
   </div>
 </div>
@@ -248,9 +252,9 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 <div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg"></span></div>
 
 <script>
-const SK='sfc_2026_v4';
+const SK='sfc_2026_v5';
 const SEED=[
-  // ── NUTRIÓLOGOS ──────────────────────────────────────────────────────────
+  // ── NUTRIÓLOGOS (10) ─────────────────────────────────────────────────────
   {id:1,pos:1,v:'nutris',name:"Rubio Corro Miguel Ángel",loc:"La Viga, CDMX",score:9.20,tier:"Tier A",sub:"Alta Prioridad",perfil:"Consultor Clínico Avanzado",fort:"Maestría clínica en proceso. Mindset tecnológico nativo (usa IA y nube). Visión corporativa a largo plazo (5 años).",riesgo:"Tiende al bloqueo/distanciamiento ante usuarios agresivos. Seriedad inicial que requiere calidez visual en los primeros 120s.",dict:"CONTRATACIÓN ALTAMENTE RECOMENDABLE. Perfil premium que eleva el valor clínico de la app. Pasa directo a simulación.",dt:"success",comments:[]},
   {id:2,pos:2,v:'nutris',name:"Reyes Ortigoza Sofía",loc:"Parques Polanco, CDMX",score:9.15,tier:"Tier A",sub:"Alta Prioridad",perfil:"Especialista en Psicología y SOP",fort:"Certificaciones en Psicología Alimentaria y SOP. Domina contención de crisis y manejo de alto volumen (60 consultas/semana). Prioridad absoluta a la empresa.",riesgo:"Desconexión con el perfil puramente deportivo/estético de redes. Visión de marca privada a 5 años.",dict:"CONTRATACIÓN ALTAMENTE RECOMENDABLE. Perfil de alto valor clínico-emocional para combatir el churn. Pasa a consulta simulada.",dt:"success",comments:[]},
   {id:3,pos:3,v:'nutris',name:"Ávila Acevedo Paola",loc:"Patio Ayotla / CDMX",score:9.10,tier:"Tier A",sub:"Alta Prioridad",perfil:"Líder de Contingencias",fort:"2 años de antigüedad en la marca. Alta resiliencia: contención e intervención exitosa en crisis convulsiva en hora pico. Autodisciplina anti-procrastinación.",riesgo:"Sesgo de operación presencial tradicional. No ha consumido el producto digital SFC como usuario.",dict:"CONTRATACIÓN ALTAMENTE RECOMENDABLE. Perfil de alta confiabilidad y lealtad institucional. Pasa a consulta simulada con asignación de probar app.",dt:"success",comments:[]},
@@ -259,25 +263,27 @@ const SEED=[
   {id:6,pos:6,v:'nutris',name:"Jennifer I. Escudero Tenorio",loc:"Metepec, EdoMex",score:8.90,tier:"Tier A-",sub:"Recomendable",perfil:"Operadora Deportiva y Estética",fort:"Título y cédula con enfoque estético/rendimiento masivo. Alta estructura organizativa digital. Diplomado en curso de psicología de la nutrición.",riesgo:"Limitación autodeclarada en criterios clínicos de alta complejidad (renal/oncológico). Meta final de independencia privada.",dict:"CONTRATACIÓN RECOMENDABLE. Ideal para el grueso de usuarios que buscan cambios estéticos acelerados. Avanza a simulación técnica.",dt:"success",comments:[]},
   {id:7,pos:7,v:'nutris',name:"Morales Haro Christian Arturo",loc:"Lomas Estrella, CDMX",score:8.85,tier:"Tier A-",sub:"Recomendable",perfil:"Estratega de Nicho Geriatra",fort:"Entiende el negocio: enfocado en retención (churn) y no solo en enviar menús. Innovación digital para adultos mayores.",riesgo:"Dependencia de dirección o protocolos en escenarios críticos. Tech stack rudimentario (opera con Excel manual).",dict:"CONTRATACIÓN RECOMENDABLE. Clave para abrir y fidelizar un mercado azul masivo: el segmento senior con fricción digital.",dt:"success",comments:[]},
   {id:8,pos:8,v:'nutris',name:"Delgadillo Beltran E. Gabriela",loc:"Jinetes, EdoMex",score:8.50,tier:"Tier B+",sub:"Condicionado",perfil:"Operadora de Alto Volumen",fort:"Maestría en Dirección de Salud. Alta competencia clínica hospitalaria. Dominio de disciplina de hábitos.",riesgo:"Riesgo Crítico de Canibalización: Posee consultorio privado activo altamente demandante. Restricciones horarias nocturnas.",dict:"VIABLE SUJETA A CLÁUSULA. Perfil clínico excelente, pero su contratación requiere firmar cláusula estricta de disponibilidad operativa.",dt:"warning",comments:[]},
-  {id:9,pos:9,v:'nutris',name:"Álvarez Espinoza Ignacio",loc:"Morelia, Michoacán",score:8.40,tier:"Tier B+",sub:"En Banco",perfil:"Consultor Clínico Tradicional",fort:"Sólida base clínica. Alineado con la misión de democratizar la salud virtual. Interés en esquemas variables de ingresos por productividad.",riesgo:"Riesgo de fricción ante métricas estrictas de ocupación de agenda. Alta dependencia de estabilidad de internet doméstico local.",dict:"VIABLE SUJETA A MONITOREO. Se mantiene en el banco de talento remático/back-up por riesgos de infraestructura y control de métricas.",dt:"warning",comments:[]},
+  {id:9,pos:9,v:'nutris',name:"Álvarez Espinoza Ignacio",loc:"Morelia, Michoacán",score:8.40,tier:"Tier B+",sub:"En Banco",perfil:"Consultor Clínico Tradicional",fort:"Sólida base clínica. Alineado con la misión de democratizar la salud virtual. Interés en esquemas variables de ingresos por productividad.",riesgo:"Riesgo de fricción ante métricas estrictas de ocupación de agenda. Alta dependencia de estabilidad de internet doméstico local.",dict:"VIABLE SUJETA A MONITOREO. Se mantiene en el banco de talento como back-up por riesgos de infraestructura y control de métricas.",dt:"warning",comments:[]},
   {id:10,pos:10,v:'nutris',name:"Paz Ortega Lorena Itzel",loc:"Las Américas, Morelia",score:8.20,tier:"Tier B+",sub:"En Monitoreo",perfil:"Fidelizadora Humana",fort:"Manejo previo de SaaS nutricional (Avena). Empatía sobresaliente (voluntariados). Consumidora real de SFC.",riesgo:"Alta sensibilidad emocional a la presión o volumen masivo (riesgo de burnout). Fallas críticas de conectividad técnica.",dict:"VIABLE SUJETA A MONITOREO. ADN cultural puro. Avanza a roleplay con auditoría estricta de su infraestructura técnica y resiliencia.",dt:"warning",comments:[]},
-  // ── PROFESORES ───────────────────────────────────────────────────────────
-  {id:11,pos:1,v:'profes',name:"Hernández Díaz Ángel de J.",loc:"Tepeyac / CDMX",score:9.15,tier:"Tier A",sub:"Alta Prioridad",perfil:"Defensor de Integridad de Marca",fort:"Máxima claridad conceptual y desenvolvimiento en cámara. Ética intocable: defiende la app oficial.",riesgo:"Adaptación al ritmo de atención remota concentrada en bloques de pantalla.",dict:"CONTRATACIÓN RECOMENDABLE. Toma el primer lugar de la vertical por claridad de ideas.",dt:"success",comments:[]},
-  {id:12,pos:2,v:'profes',name:"Gutiérrez Longoria Alejandra",loc:"Pilares / CDMX",score:9.10,tier:"Tier A",sub:"Alta Prioridad",perfil:"Operadora de Alta Tarde-Noche",fort:"Dominio de métricas NPS. Disponibilidad nativa inmediata para cubrir horas pico de tarde-noche.",riesgo:"Transparencia radical: requiere planificar cobertura por próxima maternidad.",dict:"CONTRATACIÓN RECOMENDABLE. Su disponibilidad horaria y perfil NPS garantizan retorno.",dt:"success",comments:[]},
-  {id:13,pos:3,v:'profes',name:"Reyes Rodríguez Alonso",loc:"La Viga / CDMX",score:9.00,tier:"Tier A",sub:"Aprobado con Plan",perfil:"Inclusivo de Salud Integral",fort:"Empatiza profundamente con la disciplina. 'Modo alumno' ante feedback.",riesgo:"Expresión o rostro inicial serio/mal encarado en cámara. Cédula en trámite.",dict:"APROBADO CON PLAN. Perfil real y honesto. Requiere coaching de lenguaje corporal y sonrisa.",dt:"warning",comments:[]},
-  {id:14,pos:4,v:'profes',name:"Barboza Nicolas Pedro A.",loc:"Via 515 / CDMX",score:8.90,tier:"Tier A-",sub:"Relevo de Nicho",perfil:"Especialista en Lesiones y Recuperación",fort:"Disponibilidad horaria sin limitaciones. Gran foco humano para sanar usuarios lesionados.",riesgo:"Poca claridad inicial en sus propósitos a largo plazo y alineación de vida.",dict:"BANCO DE RELEVO DE ALTO VALOR. Ideal para recuperar usuarios lesionados; requiere checklist metodológico rígido.",dt:"success",comments:[]},
-  {id:15,pos:5,v:'profes',name:"Reséndez Hernández Emmanuel",loc:"Puerta Colosio / AGS",score:8.35,tier:"Tier B+",sub:"Congelado",perfil:"Emprendedor con Foco Dividido",fort:"Experto técnico en readaptación física y análisis de movimiento.",riesgo:"Riesgo de Sobresaturación: 3 patrones externos (universidad, EP, negocio físico). Viene por el IMSS.",dict:"CONGELADO EN BANCO. Agenda saturada. Su foco fragmentado pone en riesgo la constancia del servicio.",dt:"danger",comments:[]},
-  {id:16,pos:6,v:'profes',name:"Ayala Servín José Antonio",loc:"Plaza Palomas / EDOMEX",score:8.15,tier:"Tier B+",sub:"Congelado",perfil:"Analista con Fricción Verbal",fort:"Ideas teóricas sobre la deserción de usuarios a los 90 días en la app.",riesgo:"Fricción de Comunicación: Respuestas enredadas, ideas rebuscadas y mala escucha en cámara.",dict:"CONGELADO EN BANCO. Se cae del Top. No tiene la agilidad verbal ni la claridad exigida por el formato digital.",dt:"danger",comments:[]},
-  {id:17,pos:7,v:'profes',name:"Ramírez Lobato Alejandro",loc:"Reforma 222 / CDMX",score:8.05,tier:"Tier B+",sub:"Congelado",perfil:"Académico de Bajo Desenvolvimiento",fort:"Nivel de Doctorado en papel.",riesgo:"Riesgo de Paracaidista: Poca claridad al desenvolver ideas. Plaza en gobierno donde solo va a checar.",dict:"CONGELADO EN BANCO. No cumple con el dinamismo comunicativo ni el interés de urgencia que exige la startup.",dt:"danger",comments:[]},
-  {id:18,pos:8,v:'profes',name:"Morales Martínez Alejandro",loc:"Pachuca, HDGO",score:8.00,tier:"Tier B+",sub:"Congelado",perfil:"Preparador de Competencia Rígido",fort:"Buen puntaje de cultura en su unidad física presencial (96/100).",riesgo:"Cero Ownership: Mentalidad rígida ante cambios de horarios. Ve el InBody como barrera y no como solución.",dict:"CONGELADO EN BANCO. Su perfil de preparador de alto rendimiento choca con el usuario común y desmotivado de la app.",dt:"danger",comments:[]}
+  // ── PROFESORES (13) ──────────────────────────────────────────────────────
+  {id:11,pos:1,v:'profes',name:"Vázquez Argüello Eric Aldair",loc:"Morelia Centro",score:9.40,tier:"Tier A+",sub:"Strategic Asset",perfil:"Optimizador de NPS Contextual",fort:"3 años en la marca. Exusuario de Smart Fit Nutri y Coach. Propone adaptar rutinas al equipamiento real.",riesgo:"Bloqueo nocturno menor fijo post-21:00 horas por clases. No es EP (foco exclusivo).",dict:"CONTRATACIÓN PRIORITARIA. Toma el primer lugar indiscutible de la vertical por valores y alineación.",dt:"success",comments:[]},
+  {id:12,pos:2,v:'profes',name:"Hernández Díaz Ángel de J.",loc:"Pabellón Iztapalapa",score:9.15,tier:"Tier A",sub:"Alta Prioridad",perfil:"Defensor de Integridad de Marca",fort:"Máxima claridad conceptual y gran desenvolvimiento en cámara. Combate la informalidad de mercado.",riesgo:"Adaptación al ritmo de atención remota concentrada en bloques rápidos de pantalla.",dict:"CONTRATACIÓN ALTAMENTE RECOMENDABLE. Facilidad de palabra y alineación ética institucional impecable.",dt:"success",comments:[]},
+  {id:13,pos:3,v:'profes',name:"Valentín de la Torre Juan Daniel",loc:"Averanda, Cuernavaca",score:9.15,tier:"Tier A",sub:"Alta Prioridad",perfil:"Especialista en Pilates y Clínica",fort:"Licenciado. Especialista en Pilates Reformer y funcional anti-lesiones. Resiliencia extrema ante duelos.",riesgo:"Bloqueo horario nocturno por titulación activa en línea. Mueve sus EPs matutinos.",dict:"CONTRATACIÓN RECOMENDABLE. Ideal para diversificar la oferta técnica hacia el acondicionamiento funcional.",dt:"success",comments:[]},
+  {id:14,pos:4,v:'profes',name:"Gutiérrez Longoria Alejandra",loc:"Pilares / CDMX",score:9.10,tier:"Tier A",sub:"Alta Prioridad",perfil:"Operadora de Alta Tarde-Noche",fort:"Dominio de métricas NPS. Disponibilidad nativa inmediata para cubrir el bloque vespertino/nocturno.",riesgo:"Transparencia radical: requiere planificar cobertura preventiva por próxima maternidad.",dict:"CONTRATACIÓN RECOMENDABLE. Su disponibilidad en hora pico paga con creces la cobertura de su ausencia.",dt:"success",comments:[]},
+  {id:15,pos:5,v:'profes',name:"Reyes Rodríguez Alonso",loc:"La Viga / CDMX",score:9.00,tier:"Tier A",sub:"Aprobado con Plan",perfil:"Inclusivo de Salud Integral",fort:"Gran conexión humana, empatiza fuertemente con la disciplina y el rigor. Modo alumno ante feedback.",riesgo:"Rostro inicial serio o 'mal encarado' en cámara. Cédula en trámite de validación final.",dict:"APROBADO CON PLAN. Perfil con sustancia humana. Requiere coaching blando de modulación y sonrisa.",dt:"warning",comments:[]},
+  {id:16,pos:6,v:'profes',name:"Vergara Pérez Gibran Ernesto",loc:"Metepec, EdoMex",score:8.95,tier:"Tier A-",sub:"Relevo Especializado",perfil:"Operador Híbrido Dual",fort:"Licenciado dual (Nutrición + Deporte). Gran empuje comercial y claridad de propósito en simulación.",riesgo:"Agenda comprometida: maestría activa y consulta digital externa desde hace 2 años.",dict:"BANCO DE RELEVO DE ALTO VALOR. Perfil dual potente; requiere candado de exclusividad horaria.",dt:"success",comments:[]},
+  {id:17,pos:7,v:'profes',name:"Barboza Nicolas Pedro A.",loc:"Gustavo Madero 515",score:8.90,tier:"Tier A-",sub:"Relevo de Nicho",perfil:"Especialista en Lesiones y Recuperación",fort:"Disponibilidad horaria total sin limitaciones. Gran foco humano para sanar usuarios lesionados.",riesgo:"Poca claridad inicial en sus propósitos a largo plazo y alineación de vida corporativa.",dict:"BANCO DE RELEVO. Excelente para recuperar usuarios lesionados; requiere checklist metodológico.",dt:"success",comments:[]},
+  {id:18,pos:8,v:'profes',name:"Chávez Pérez Brenda",loc:"Ixtapaluca Centro",score:8.45,tier:"Tier B+",sub:"Condicionado",perfil:"Especialista en Salud Femenina",fort:"Casi 2 años en la marca. Especialista en entrenamiento postparto y retos mensuales exitosos.",riesgo:"Red Flag de Rigidez: Agenda online privada activa y se niega rotundamente a mover sus EPs matutinos.",dict:"CONGELADO EN BANCO. Su rigidez horaria externa choca con la variabilidad de la demanda de slots.",dt:"warning",comments:[]},
+  {id:19,pos:9,v:'profes',name:"Reséndez Hernández Emmanuel",loc:"Puerta Colosio / AGS",score:8.35,tier:"Tier B+",sub:"Congelado",perfil:"Emprendedor con Foco Dividido",fort:"Experto técnico en readaptación física y fuerza. Capacidad de análisis de movimiento avanzada.",riesgo:"Riesgo de Sobresaturación: 3 patrones externos (universidad, EP, negocio físico). Viene por el IMSS.",dict:"CONGELADO EN BANCO. Su foco fragmentado por múltiples negocios pone en riesgo la constancia del servicio.",dt:"danger",comments:[]},
+  {id:20,pos:10,v:'profes',name:"Ayala Servín José Antonio",loc:"Plaza Palomas / EDOMEX",score:8.15,tier:"Tier B+",sub:"Congelado",perfil:"Analista con Fricción Verbal",fort:"Análisis teórico sobre la deserción de usuarios a los 90 días en la plataforma digital.",riesgo:"Fricción de Comunicación: Respuestas enredadas, ideas rebuscadas y mala escucha en cámara.",dict:"CONGELADO EN BANCO. No tiene la agilidad verbal ni la claridad exigida por el formato digital.",dt:"danger",comments:[]},
+  {id:21,pos:11,v:'profes',name:"Ramírez Lobato Alejandro",loc:"Reforma 222 / CDMX",score:8.05,tier:"Tier B+",sub:"Congelado",perfil:"Académico de Bajo Desenvolvimiento",fort:"Alto nivel académico en papel (Doctorado, Maestría y Licenciatura en Educación).",riesgo:"Riesgo de Paracaidista: Poca claridad al desenvolver ideas. Plaza en gobierno donde solo va a checar.",dict:"CONGELADO EN BANCO. No cumple con el dinamismo comunicativo ni el interés de urgencia de la startup.",dt:"danger",comments:[]},
+  {id:22,pos:12,v:'profes',name:"Morales Martínez Alejandro",loc:"Galerías Pachuca",score:8.00,tier:"Tier B+",sub:"Congelado",perfil:"Preparador de Competencia Rígido",fort:"Buen puntaje de cultura en su unidad física presencial (96/100).",riesgo:"Cero Ownership: Mentalidad rígida ante cambios de horarios. Ve el InBody como barrera y no como solución.",dict:"CONGELADO EN BANCO. Su perfil de preparador de alto rendimiento choca con el usuario común de la app.",dt:"danger",comments:[]},
+  {id:23,pos:13,v:'profes',name:"Santiago Durán Sánchez",loc:"Plaza Galerías",score:5.00,tier:"Tier C",sub:"No Validado",perfil:"Perfil No Validado / Conexión Fallida",fort:"Uso pasivo del producto en el pasado, invitado e influenciado por su antigua líder de unidad.",riesgo:"Falla Crítica de Canal Técnico: Audio completamente entrecortado e interrumpido en la sesión.",dict:"CANDIDATO RECHAZADO. Para operar en Smart Fit Coach, la estabilidad de conectividad es obligatoria.",dt:"danger",comments:[]}
 ];
 
 function load(){
-  try{
-    const d=localStorage.getItem(SK);
-    if(d){const s=JSON.parse(d);if(s.length>=SEED.length)return s;}
-    return SEED.map(c=>({...c,comments:[]}));
-  }catch(e){return SEED.map(c=>({...c,comments:[]}))}
+  try{const d=localStorage.getItem(SK);if(d){const s=JSON.parse(d);if(s.length>=SEED.length)return s;}return SEED.map(c=>({...c,comments:c.comments||[]}));}
+  catch(e){return SEED.map(c=>({...c,comments:[]}))}
 }
 function save(){try{localStorage.setItem(SK,JSON.stringify(cands));}catch(e){}}
 
@@ -293,12 +299,25 @@ function applyTheme(){
 }
 function toggleTheme(){isDark=!isDark;localStorage.setItem('sfc_theme',isDark?'dark':'light');applyTheme();if(bcInst||tcInst)renderCharts();}
 
-function sc(s){if(s>=9.1)return'#1a5fd4';if(s>=9.0)return'#5a3fb5';if(s>=8.8)return'#1e7d3f';if(s>=8.5)return'#a05c00';return'#c0322a';}
-function tc(t){return t==='Tier A'?'tier-A':t==='Tier A-'?'tier-Am':t==='Tier B+'?'tier-Bp':'tier-C';}
+function sc(s){
+  if(s>=9.4)return'#8a6500';
+  if(s>=9.1)return'#1a5fd4';
+  if(s>=9.0)return'#5a3fb5';
+  if(s>=8.8)return'#1e7d3f';
+  if(s>=8.5)return'#a05c00';
+  if(s>=7)return'#c0322a';
+  return'#8c2320';
+}
+function tc(t){
+  if(t==='Tier A+')return'tier-Ap';
+  if(t==='Tier A')return'tier-A';
+  if(t==='Tier A-')return'tier-Am';
+  if(t==='Tier B+')return'tier-Bp';
+  return'tier-C';
+}
 function pc(p){return p===1?'badge-1':p===2?'badge-2':p===3?'badge-3':p===4?'badge-4':p===5?'badge-5':'badge-n';}
 function toast(m){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 function fmtDate(ts){return new Date(ts).toLocaleDateString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
-
 function getVis(){return activeV==='all'?cands:cands.filter(c=>c.v===activeV);}
 
 function updateBadges(){
@@ -336,6 +355,7 @@ function renderList(){
   const q=document.getElementById('search-input').value.toLowerCase();
   const srt=document.getElementById('sort-sel').value;
   let data=getVis().filter(c=>{
+    if(activeF==='A+'&&c.tier!=='Tier A+')return false;
     if(activeF==='A'&&c.tier!=='Tier A')return false;
     if(activeF==='A-'&&c.tier!=='Tier A-')return false;
     if(activeF==='B+'&&c.tier!=='Tier B+')return false;
@@ -347,7 +367,7 @@ function renderList(){
   const grid=document.getElementById('cards');
   if(!data.length){grid.innerHTML='<div class="empty"><i class="ti ti-search"></i>Sin resultados.</div>';return;}
   grid.innerHTML=data.map(c=>{
-    const pct=(c.score/10*100).toFixed(1);
+    const pct=Math.min((c.score/10*100),100).toFixed(1);
     const isO=openId===c.id;
     const vc=c.dt==='success'?'verdict-success':c.dt==='danger'?'verdict-danger':'verdict-warning';
     const comms=c.comments||[];
@@ -384,13 +404,14 @@ function renderList(){
         <div class="comments-section">
           <div class="comments-title"><i class="ti ti-message-circle" style="font-size:13px"></i>Comentarios del panel (${comms.length})</div>
           <div class="comments-list" id="cl-${c.id}">
-            ${comms.length===0?'<div style="font-size:12px;color:var(--text-3);font-style:italic">Sin comentarios aún.</div>':
-            comms.map((cm,i)=>`<div class="comment-item">
-              <div class="comment-author"><i class="ti ti-user-circle" style="font-size:12px;margin-right:3px"></i>${cm.author||'Panel CEO'}</div>
-              <div class="comment-text">${cm.text}</div>
-              <div class="comment-date">${fmtDate(cm.ts)}</div>
-              <button class="comment-del" onclick="delC(${c.id},${i});event.stopPropagation()" title="Eliminar comentario"><i class="ti ti-trash" style="font-size:12px"></i></button>
-            </div>`).join('')}
+            ${comms.length===0
+              ?'<div style="font-size:12px;color:var(--text-3);font-style:italic">Sin comentarios aún.</div>'
+              :comms.map((cm,i)=>`<div class="comment-item">
+                <div class="comment-author"><i class="ti ti-user-circle" style="font-size:12px;margin-right:3px"></i>${cm.author||'Panel CEO'}</div>
+                <div class="comment-text">${cm.text}</div>
+                <div class="comment-date">${fmtDate(cm.ts)}</div>
+                <button class="comment-del" onclick="delC(${c.id},${i});event.stopPropagation()" title="Eliminar"><i class="ti ti-trash" style="font-size:12px"></i></button>
+              </div>`).join('')}
           </div>
           <div class="comment-input-row">
             <input type="text" id="ci-${c.id}" placeholder="Agregar nota del panel..." onkeydown="if(event.key==='Enter'){addC(${c.id});event.stopPropagation()}" onclick="event.stopPropagation()">
@@ -424,7 +445,6 @@ function toggleAdd(){
   const vis=p.classList.toggle('visible');
   b.innerHTML=vis?'<i class="ti ti-x"></i>Cancelar':'<i class="ti ti-plus"></i>Nuevo candidato';
 }
-
 function addCandidate(){
   const name=document.getElementById('f-name').value.trim();
   const loc=document.getElementById('f-location').value.trim();
@@ -440,7 +460,7 @@ function addCandidate(){
     fort:document.getElementById('f-fortaleza').value.trim(),
     riesgo:document.getElementById('f-riesgo').value.trim(),
     dict:document.getElementById('f-dictamen').value.trim(),
-    dt:tier==='Tier A'?'success':tier==='Tier C'?'danger':'warning',comments:[]});
+    dt:tier==='Tier A'||tier==='Tier A+'?'success':tier==='Tier C'?'danger':'warning',comments:[]});
   ['nutris','profes'].forEach(vv=>{cands.filter(c=>c.v===vv).sort((a,b)=>b.score-a.score).forEach((c,i)=>c.pos=i+1);});
   save();
   ['f-name','f-location','f-score','f-subtier','f-perfil','f-fortaleza','f-riesgo','f-dictamen'].forEach(id=>document.getElementById(id).value='');
@@ -457,19 +477,19 @@ function renderCharts(){
   const gridC=isDark?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.07)';
   const tickC=isDark?'#6b6b67':'#9a9a94';
   const bw=document.getElementById('bar-wrap');
-  bw.style.height=Math.max(280,data.length*44+60)+'px';
-  const vt=activeV==='nutris'?'Nutriólogos':activeV==='profes'?'Profesores':'Todos';
+  bw.style.height=Math.max(300,data.length*42+60)+'px';
+  const vt=activeV==='nutris'?'Nutriólogos':activeV==='profes'?'Profesores':'Todos los candidatos';
   document.getElementById('chart-title').textContent=`Score comparativo — ${vt}`;
   if(bcInst)bcInst.destroy();
   bcInst=new Chart(document.getElementById('barChart'),{type:'bar',
     data:{labels,datasets:[{label:'Score',data:scores,backgroundColor:colors,borderRadius:5,borderSkipped:false}]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'Score: '+ctx.parsed.x.toFixed(2)}}},
-      scales:{x:{min:7,max:10,ticks:{font:{size:11},color:tickC},grid:{color:gridC}},
+      scales:{x:{min:4,max:10,ticks:{font:{size:11},color:tickC},grid:{color:gridC}},
         y:{ticks:{font:{size:11},color:tickC},grid:{display:false}}}}});
   const tmap={};data.forEach(c=>{tmap[c.tier]=(tmap[c.tier]||0)+1;});
   const tL=Object.keys(tmap),tD=tL.map(t=>tmap[t]);
-  const tC={'Tier A':'#1a5fd4','Tier A-':'#1e7d3f','Tier B+':'#a05c00','Tier B':'#c07830','Tier C':'#c0322a'};
+  const tC={'Tier A+':'#8a6500','Tier A':'#1a5fd4','Tier A-':'#1e7d3f','Tier B+':'#a05c00','Tier B':'#c07830','Tier C':'#c0322a'};
   if(tcInst)tcInst.destroy();
   tcInst=new Chart(document.getElementById('tierChart'),{type:'doughnut',
     data:{labels:tL,datasets:[{data:tD,backgroundColor:tL.map(t=>tC[t]||'#888'),borderWidth:0,hoverOffset:4}]},
